@@ -48,6 +48,24 @@ app.post("/cadastrar", (request, response) => {
     })
 })
 
+app.delete("/apagar/:id", (request, response) => {
+    const { id } = request.params
+
+    const comandoDelete = "DELETE FROM musicas_sarav02MB WHERE id = ?"
+
+    sql.query(comandoDelete, [id], (error, data) => {
+        if (error) {
+            console.log(error)
+            return response.status(500).json({ mensagem: "Erro ao apagar música" })
+        }
+
+        console.log("Resultado:", data.affectedRows)
+
+        response.json({ mensagem: "Música apagada com sucesso!" })
+    })
+})
+
+    
 app.listen(3000, () => (
     console.log("Servidor online")
 ))
